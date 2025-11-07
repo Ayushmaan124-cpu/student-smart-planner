@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Smart Planner</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h1>Smart Planner</h1>
+      <nav>
+        <button onclick="showSection('dashboard')" class="nav-btn">🏠 Dashboard</button>
+        <button onclick="showSection('tasks')" class="nav-btn">✅ Tasks</button>
+        <button onclick="showSection('assignments')" class="nav-btn">📚 Assignments</button>
+        <button onclick="showSection('modules')" class="nav-btn">📖 Modules</button>
+        <button onclick="showSection('notes')" class="nav-btn">📝 Notes</button>
+        <button onclick="showSection('library')" class="nav-btn">📁 Library</button>
+        <button onclick="showSection('practice')" class="nav-btn">🧠 Practice</button>
+      </nav>
+      <div class="footer">
+        <div>Study Streak: <strong id="streakCount">0</strong> days</div>
+        <button id="increaseStreak" onclick="incrementStreak()">+ Study Today</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Dashboard -->
+      <section id="dashboard" class="section active">
+        <h2>Dashboard</h2>
+        <div class="cards">
+          <div class="card"><strong id="cardTasks">0</strong><div>Pending Tasks</div></div>
+          <div class="card"><strong id="cardAssignments">0</strong><div>Assignments</div></div>
+          <div class="card"><strong id="cardModules">0%</strong><div>Modules Progress</div></div>
+          <div class="card"><strong id="cardNotes">0</strong><div>Notes</div></div>
+        </div>
+      </section>
+
+      <!-- Tasks -->
+      <section id="tasks" class="section">
+        <h2>Tasks</h2>
+        <div class="row">
+          <input id="taskInput" placeholder="Task title" />
+          <select id="taskPriority">
+            <option>Low</option>
+            <option selected>Medium</option>
+            <option>High</option>
+          </select>
+          <button onclick="addTask()">Add</button>
+        </div>
+        <ul id="taskList"></ul>
+      </section>
+
+      <!-- Assignments -->
+      <section id="assignments" class="section">
+        <h2>Assignments</h2>
+        <div class="row">
+          <input id="assignmentSubject" placeholder="Subject" />
+          <input id="assignmentTitle" placeholder="Title" />
+          <input type="date" id="assignmentDue" />
+          <button onclick="addAssignment()">Add</button>
+        </div>
+        <table id="assignmentTable">
+          <thead><tr><th>Subject</th><th>Title</th><th>Due</th><th>Status</th><th>Action</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <!-- Modules -->
+      <section id="modules" class="section">
+        <h2>Modules</h2>
+        <div class="row">
+          <input id="moduleName" placeholder="Module name" />
+          <button onclick="addModule()">Add Module</button>
+        </div>
+        <div id="modulesContainer"></div>
+      </section>
+
+      <!-- Notes -->
+      <section id="notes" class="section">
+        <h2>Notes</h2>
+        <div class="row">
+          <input id="noteSubject" placeholder="Subject" />
+          <input id="noteTitle" placeholder="Title" />
+        </div>
+        <textarea id="noteContent" placeholder="Write your note..." rows="5"></textarea>
+        <div class="row">
+          <button onclick="addNote()">Save Note</button>
+          <button onclick="downloadAllNotes()">Download All</button>
+        </div>
+        <div id="notesContainer"></div>
+      </section>
+
+      <!-- Library -->
+      <section id="library" class="section">
+        <h2>Library</h2>
+        <div id="dropArea" class="droparea">
+          Drag & Drop files here (TXT, PDF, DOCX) or <input type="file" id="fileInput" />
+        </div>
+        <div id="libraryList"></div>
+      </section>
+
+      <!-- Practice -->
+      <section id="practice" class="section">
+        <h2>Practice</h2>
+        <select id="practiceSource">
+          <option value="lastFile">Last uploaded file</option>
+          <option value="notes">From notes</option>
+          <option value="manual">Manual text</option>
+        </select>
+        <textarea id="manualText" placeholder="Paste text..." rows="5" class="hidden"></textarea>
+        <div class="row">
+          <label><input type="radio" name="mode" value="summary" checked> Summary</label>
+          <label><input type="radio" name="mode" value="quiz"> Quiz</label>
+          <button onclick="generatePractice()">Generate</button>
+          <button onclick="downloadPractice()">Download</button>
+        </div>
+        <div id="practiceOutput"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- External libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
